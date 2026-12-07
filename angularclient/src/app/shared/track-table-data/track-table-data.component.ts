@@ -1,7 +1,6 @@
 import { CdkDrag, CdkDragDrop, CdkDropList } from "@angular/cdk/drag-drop";
 import { AsyncPipe } from "@angular/common";
 import {
-  ChangeDetectionStrategy,
   Component,
   DestroyRef,
   OnInit,
@@ -46,7 +45,6 @@ import { TrackTableOptions } from "./track-table-options";
   selector: "app-track-data-table",
   templateUrl: "./track-table-data.component.html",
   styleUrls: ["./track-table-data.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatTable,
     CdkDropList,

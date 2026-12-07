@@ -1,6 +1,5 @@
 import { AsyncPipe } from "@angular/common";
 import {
-  ChangeDetectionStrategy,
   Component,
   DestroyRef,
   HostListener,
@@ -28,7 +27,6 @@ import { ShortcutService } from "./../service/shortcut.service";
   selector: "app-navbar",
   templateUrl: "./navbar.component.html",
   styleUrls: ["./navbar.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatToolbar,
     MatButton,

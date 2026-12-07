@@ -35,6 +35,7 @@ describe("Pagination of a queue with 1000 tracks", () => {
 
     cy.visit("/browse");
     cy.visit("/");
+    cy.wait(1000);
 
     cy.get('[data-cy="elapsed"]').invoke("data", "elapsed").should("be.gt", 2);
   });

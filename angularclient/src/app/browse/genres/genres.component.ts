@@ -1,6 +1,5 @@
 import { AsyncPipe, ViewportScroller } from "@angular/common";
 import {
-  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   DestroyRef,
@@ -29,7 +28,6 @@ import { BrowseNavigationComponent } from "../navigation/browse-navigation.compo
   selector: "app-genres",
   templateUrl: "./genres.component.html",
   styleUrls: ["./genres.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     BrowseNavigationComponent,
     MatButton,

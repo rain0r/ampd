@@ -1,7 +1,6 @@
 import { AsyncPipe } from "@angular/common";
 import {
   AfterViewInit,
-  ChangeDetectionStrategy,
   Component,
   DestroyRef,
   inject,
@@ -42,7 +41,6 @@ import { DynamicFormInputComponent } from "./dynamic-form-input/dynamic-form-inp
   selector: "app-advanced-search",
   templateUrl: "./advanced-search.component.html",
   styleUrls: ["./advanced-search.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule,
     ReactiveFormsModule,

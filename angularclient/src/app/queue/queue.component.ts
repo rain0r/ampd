@@ -1,11 +1,5 @@
 import { AsyncPipe } from "@angular/common";
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  OnInit,
-  inject,
-} from "@angular/core";
+import { Component, DestroyRef, OnInit, inject } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { MatDivider } from "@angular/material/divider";
 import { Title } from "@angular/platform-browser";
@@ -25,7 +19,6 @@ import { VolumeSliderComponent } from "./volume-slider/volume-slider.component";
   selector: "app-queue",
   templateUrl: "./queue.component.html",
   styleUrls: ["./queue.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     QueueHeaderComponent,
     MatDivider,

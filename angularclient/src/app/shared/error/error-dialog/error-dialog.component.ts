@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy } from "@angular/core";
+import { Component, inject } from "@angular/core";
 import {
   MatDialogRef,
   MAT_DIALOG_DATA,
@@ -15,7 +15,6 @@ import { MatButton } from "@angular/material/button";
   selector: "app-error-dialog",
   templateUrl: "./error-dialog.component.html",
   styleUrls: ["./error-dialog.component.scss"],
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatDialogTitle,
     CdkScrollable,

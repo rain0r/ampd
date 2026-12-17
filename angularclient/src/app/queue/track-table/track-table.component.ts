@@ -128,14 +128,12 @@ export class TrackTableComponent {
 
   private buildReceiver(): void {
     // Queue
-    const queue = this.queueService.queue$.pipe(
-      takeUntilDestroyed(this.destroyRef),
-    );
-    combineLatest([queue, this.responsiveScreenService.isMobile()]).subscribe(
-      ([queueResponse, isMobile]) => {
+    const queue = this.queueService.queue$;
+    combineLatest([queue, this.responsiveScreenService.isMobile()])
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(([queueResponse, isMobile]) => {
         this.trackTableData.set(this.buildTableData(queueResponse, isMobile));
-      },
-    );
+      });
 
     // State
     this.mpdService.currentState$

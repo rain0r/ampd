@@ -5,7 +5,6 @@ import {
   provideZonelessChangeDetection,
 } from "@angular/core";
 
-import { ScrollingModule } from "@angular/cdk/scrolling";
 import { Location } from "@angular/common";
 import {
   provideHttpClient,
@@ -40,7 +39,6 @@ bootstrapApplication(AppComponent, {
       BrowserModule,
       FormsModule,
       ReactiveFormsModule,
-      ScrollingModule,
     ),
     CamelCaseTitlePipe,
     ReplaceNullWithTextPipe,

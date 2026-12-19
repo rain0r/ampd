@@ -12,6 +12,9 @@ import { QueueService } from "./queue.service";
 import { SettingsService } from "./settings.service";
 import { deepEqual } from "fast-equals";
 
+// Compiled once at module load instead of on every call.
+const RADIO_STREAM_RE = /^(http|https):\/\//i;
+
 @Injectable({
   providedIn: "root",
 })
@@ -44,9 +47,11 @@ export class MpdService {
     );
     this.mpdModesPanel$ = this.state$.pipe(
       map((state) => state.mpdModesPanelMsg),
+      distinctUntilChanged(deepEqual),
     );
     this.currentState$ = this.state$.pipe(
       map((state) => state.serverStatus.state),
+      distinctUntilChanged(),
     );
   }
 
@@ -99,13 +104,16 @@ export class MpdService {
   }
 
   isCurrentTrackRadioStream$(): Observable<boolean> {
-    const re = new RegExp("^(http|https)://", "i");
-    return this.currentTrack$.pipe(map((track) => re.test(track.file)));
+    return this.currentTrack$.pipe(
+      map((track) => RADIO_STREAM_RE.test(track.file)),
+      distinctUntilChanged(),
+    );
   }
 
   isConnected$(): Observable<boolean> {
     return this.rxStompService.connectionState$.pipe(
       map((state) => state === RxStompState.OPEN),
+      distinctUntilChanged(),
     );
   }
 

@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@use "tailwindcss";
+@source "./**/*.{html,ts}";
 
 html,
 body {
@@ -78,7 +77,7 @@ body {
 
 .fe-setting-label {
   @apply my-2;
-  @apply text-muted;
+  color: #868e96 !important;
 }
 
 //

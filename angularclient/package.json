@@ -35,7 +35,7 @@
     "@angular/compiler-cli": "22.1.0",
     "@cypress/schematic": "5.0.0",
     "@eslint/js": "^10.0.1",
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.12",
     "angular-eslint": "22.8.0",
     "@tailwindcss/postcss": "^4.1.18",
     "cypress": "latest",
